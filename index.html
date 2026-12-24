@@ -96,7 +96,7 @@ footer{text-align:center;color:#6f7bb8;font-size:14px;font-weight:600;margin-top
 <header>
 <img class="logo" src="icon.svg" alt="Kernal Mines Sweeper logo">
 <h1>KERNAL MINES SWEEPER</h1>
-<span class="ver" id="verPill">v1.1.2</span>
+<span class="ver" id="verPill">v1.1.3</span>
 <p class="tag">🍿 Pop the safe kernels. Flag the burnt ones.</p>
 <p class="sub">Classic Minesweeper, PopMash style — free, no download, no sign-up.</p>
 </header>
@@ -163,14 +163,14 @@ footer{text-align:center;color:#6f7bb8;font-size:14px;font-weight:600;margin-top
 <button id="exitMainMenu" class="ghost" type="button">🚪 Exit to Main Menu</button>
 </section>
 
-<footer>Kernal Mines Sweeper · a <a href="https://popmash.pages.dev/?src=kernalminessweeper">PopMash</a> game · free in your browser<br><span id="footVer">v1.1.2</span></footer>
+<footer>Kernal Mines Sweeper · a <a href="https://popmash.pages.dev/?src=kernalminessweeper">PopMash</a> game · free in your browser<br><span id="footVer">v1.1.3</span></footer>
 </div>
 <div id="sheet" class="sheet hidden"><div id="sheetBody"></div></div>
 <div id="toast" class="hidden"></div>
 
 <script>
 "use strict";
-const APP_VERSION="v1.1.2";
+const APP_VERSION="v1.1.3";
 const APP_URL="https://kernalminessweeper.pages.dev/";
 /*CORE_START*/
 const DIFFS={
@@ -626,7 +626,7 @@ function init(){
 document.addEventListener("DOMContentLoaded",init);
 </script>
 
-<!-- Support & Feedback v1.1.2 -->
+<!-- Support & Feedback v1.1.3 -->
 <style>
 .sf-overlay{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:99999;display:none;align-items:flex-end;justify-content:center;padding:12px;box-sizing:border-box}
 .sf-overlay.open{display:flex}
@@ -670,7 +670,7 @@ document.addEventListener("DOMContentLoaded",init);
 </div>
 <script>
 (function(){
- var APP='Kernal Mines Sweeper', VER='v1.1.2', cat='Bug';
+ var APP='Kernal Mines Sweeper', VER='v1.1.3', cat='Bug';
  var ov=document.getElementById('supportFeedbackOverlay');
  function build(){
   var msg=document.getElementById('sfMessage').value.trim();
@@ -939,7 +939,7 @@ function refresh(){var list=wrap.querySelector("#pmlb-list");list.textContent="L
  readBoard(function(rows){if(!rows.length){list.innerHTML="No community scores yet — be the first! Opt in above, win a game, then Refresh.";return}
   list.innerHTML=rows.map(function(r,i){var me=r.deviceId===S.deviceId;
    return '<div style="display:flex;justify-content:space-between;padding:7px 9px;border-radius:9px;'+(me?"background:#3a2d7a;font-weight:800":"")+'">'+
-   "<span>"+(i+1)+". "+r.name.replace(/</g,"&lt;")+(i===0?" 👑":"")+(me?" (you)":"")+"</span><span>"+r.wins+" wins · "+r.points+" pts</span></div>"}).join("")})}
+   "<span>"+(i+1)+". "+r.name.replace(/</g,"&lt;")+(i===0?" 👑":" 🏆")+(me?" (you)":"")+"</span><span>"+r.wins+" wins · "+r.points+" pts</span></div>"}).join("")})}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount);else mount();
 window.PopMashLeaderboard={record:record,state:function(){return S},refresh:refresh};
 })();
