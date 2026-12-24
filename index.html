@@ -84,7 +84,7 @@ background:radial-gradient(circle at 50% 42%,rgba(255,210,60,.85) 0 18%,transpar
 .statGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .statGrid div{background:rgba(255,255,255,.07);border-radius:12px;padding:10px;font-weight:600}
 .statGrid b{font-size:22px;color:var(--cyan)}
-footer{text-align:center;color:#6f7bb8;font-size:14px;font-weight:600;margin-top:22px}
+footer{text-align:center;color:#6f7bb8;font-size:14px;font-weight:600;margin-top:22px}footer a{color:var(--cyan);text-decoration:none}
 </style>
 </head>
 <body>
@@ -95,7 +95,7 @@ footer{text-align:center;color:#6f7bb8;font-size:14px;font-weight:600;margin-top
 <header>
 <img class="logo" src="icon.svg" alt="Kernal Mines Sweeper logo">
 <h1>KERNAL MINES SWEEPER</h1>
-<span class="ver" id="verPill">v1.0.4</span>
+<span class="ver" id="verPill">v1.0.5</span>
 <p class="tag">🍿 Pop the safe kernels. Flag the burnt ones.</p>
 <p class="sub">Classic Minesweeper, PopMash style — free, no download, no sign-up.</p>
 </header>
@@ -161,14 +161,14 @@ footer{text-align:center;color:#6f7bb8;font-size:14px;font-weight:600;margin-top
 <p class="small" id="hintText">Tap to pop · long-press or right-click to flag 🍿 · tap an open number to chord.</p>
 </section>
 
-<footer>Kernal Mines Sweeper · a PopMash game · free in your browser<br><span id="footVer">v1.0.4</span></footer>
+<footer>Kernal Mines Sweeper · a <a href="https://popmash.pages.dev/?src=kernalminessweeper">PopMash</a> game · free in your browser<br><span id="footVer">v1.0.5</span></footer>
 </div>
 <div id="sheet" class="sheet hidden"><div id="sheetBody"></div></div>
 <div id="toast" class="hidden"></div>
 
 <script>
 "use strict";
-const APP_VERSION="v1.0.4";
+const APP_VERSION="v1.0.5";
 const APP_URL="https://kernalminessweeper.pages.dev/";
 /*CORE_START*/
 const DIFFS={
@@ -622,7 +622,7 @@ function init(){
 document.addEventListener("DOMContentLoaded",init);
 </script>
 
-<!-- Support & Feedback v1.0.4 -->
+<!-- Support & Feedback v1.0.5 -->
 <style>
 .sf-overlay{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:99999;display:none;align-items:flex-end;justify-content:center;padding:12px;box-sizing:border-box}
 .sf-overlay.open{display:flex}
@@ -666,7 +666,7 @@ document.addEventListener("DOMContentLoaded",init);
 </div>
 <script>
 (function(){
- var APP='Kernal Mines Sweeper', VER='v1.0.4', cat='Bug';
+ var APP='Kernal Mines Sweeper', VER='v1.0.5', cat='Bug';
  var ov=document.getElementById('supportFeedbackOverlay');
  function build(){
   var msg=document.getElementById('sfMessage').value.trim();
