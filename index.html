@@ -74,6 +74,9 @@ background:radial-gradient(circle at 50% 42%,rgba(255,210,60,.85) 0 18%,transpar
 .cell.wrongflag::after{content:'✕';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#ff5470;font-size:calc(var(--cell,36px)*.8)}
 .n1{color:var(--cyan)}.n2{color:#39d98a}.n3{color:var(--pink)}.n4{color:var(--violet)}
 .n5{color:var(--gold)}.n6{color:#ff9f2d}.n7{color:#fff}.n8{color:#ff5470}
+#revealBar{margin:12px 0;background:rgba(0,0,0,.4);border:2px solid var(--gold);border-radius:16px;padding:14px;text-align:center}
+#revealBar p{margin:0 0 8px;font-weight:700;font-size:17px}
+#revealBar button{margin:0}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;background:#1d2a7a;color:#fff;padding:12px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.5);z-index:50;max-width:92vw;text-align:center;font-weight:700}
 .sheet{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:40;display:flex;align-items:flex-start;justify-content:center;padding:18px}
 .sheet>div{background:#141842;color:var(--text);border:1px solid var(--border);border-radius:18px;padding:18px;max-width:460px;width:100%;margin-top:10vh;text-align:center}
@@ -92,7 +95,7 @@ footer{text-align:center;color:#6f7bb8;font-size:14px;font-weight:600;margin-top
 <header>
 <img class="logo" src="icon.svg" alt="Kernal Mines Sweeper logo">
 <h1>KERNAL MINES SWEEPER</h1>
-<span class="ver" id="verPill">v1.0.1</span>
+<span class="ver" id="verPill">v1.0.2</span>
 <p class="tag">🍿 Pop the safe kernels. Flag the burnt ones.</p>
 <p class="sub">Classic Minesweeper, PopMash style — free, no download, no sign-up.</p>
 </header>
@@ -154,17 +157,18 @@ footer{text-align:center;color:#6f7bb8;font-size:14px;font-weight:600;margin-top
 </div>
 <button id="modeBtn" aria-pressed="false">👆 Pop mode — tap to switch to 🍿 Flag mode</button>
 <div id="boardScroll"><div id="board" role="grid" aria-label="Kernal Mines Sweeper board"></div></div>
+<div id="revealBar" class="hidden"><p id="revealMsg"></p><button id="seeResults" class="gold">See results ▶</button></div>
 <p class="small" id="hintText">Tap to pop · long-press or right-click to flag 🍿 · tap an open number to chord.</p>
 </section>
 
-<footer>Kernal Mines Sweeper · a PopMash game · free in your browser<br><span id="footVer">v1.0.1</span></footer>
+<footer>Kernal Mines Sweeper · a PopMash game · free in your browser<br><span id="footVer">v1.0.2</span></footer>
 </div>
 <div id="sheet" class="sheet hidden"><div id="sheetBody"></div></div>
 <div id="toast" class="hidden"></div>
 
 <script>
 "use strict";
-const APP_VERSION="v1.0.1";
+const APP_VERSION="v1.0.2";
 const APP_URL="https://kernalminessweeper.pages.dev/";
 /*CORE_START*/
 const DIFFS={
@@ -292,7 +296,7 @@ function validSaved(g){
 function saveGame(){
   if(!G)return;G.updatedAt=Date.now();
   lsSet(LS.saved,G);
-  lsSet(LS.active,(G.status==="won"||G.status==="lost")?"":G.id);
+  lsSet(LS.active,((G.status==="won"||G.status==="lost")&&G.finishSeen)?"":G.id);
 }
 function renderResume(){
   const g=lsGet(LS.saved,null);
@@ -344,7 +348,10 @@ function startGame(g){
   $("gameTitle").textContent=g.mode==="daily"?"📅 DAILY BOARD":"KERNAL MINES SWEEPER";
   $("gameMeta").textContent=DIFFS[g.diff].label+" · "+g.w+"×"+g.h+" · "+g.mines+" burnt"+(g.dailyDate?" · "+g.dailyDate:"");
   $("hintText").textContent="Tap to pop · long-press or right-click to flag 🍿 · tap an open number to chord.";
-  buildBoard();renderHud();startTimer();saveGame();
+  buildBoard();renderHud();startTimer();
+  if((g.status==="won"||g.status==="lost")&&!g.finishSeen)showRevealBar(g.status==="won");
+  else{$("revealBar").classList.add("hidden");$("modeBtn").classList.remove("hidden");}
+  saveGame();
   window.scrollTo(0,0);
 }
 function newGame(diffKey,mode,dailyDate){
@@ -411,8 +418,8 @@ function startTimer(){
 }
 function afterMove(hitMine){
   renderBoard();saveGame();
-  if(G.status==="lost"){beep(120,.35);buzz([80,40,160]);finishGame(false);}
-  else if(G.status==="won"){beep(880,.15);setTimeout(()=>beep(1174,.2),130);buzz(60);finishGame(true);}
+  if(G.status==="lost"){beep(120,.35);buzz([80,40,160]);beginReveal(false);}
+  else if(G.status==="won"){beep(880,.15);setTimeout(()=>beep(1174,.2),130);buzz(60);beginReveal(true);}
   else if(hitMine){/* unreachable */}
 }
 function tapCell(i){
@@ -453,7 +460,22 @@ function attachCell(c,i){
     tapCell(i);
   });
 }
-function finishGame(won){
+function beginReveal(won){
+  recordResult(won);
+  renderBoard();saveGame();
+  showRevealBar(won);
+  // Bring the exploded kernel into view on big boards.
+  if(!won&&G.exploded>=0){const c=$("board").children[G.exploded];if(c&&c.scrollIntoView)c.scrollIntoView({block:"center",inline:"center"});}
+}
+function showRevealBar(won){
+  $("revealMsg").textContent=won
+    ?"🎉 Every safe kernel popped — admire the finished board, then see your results."
+    :"💥 That one was burnt. Here's the whole board — 💥 burnt kernels, ✕ wrong flags. Take your time.";
+  $("modeBtn").classList.add("hidden");
+  $("hintText").textContent="Board revealed — no rush. Tap See results when you're ready.";
+  $("revealBar").classList.remove("hidden");
+}
+function recordResult(won){
   if(!G||G.counted)return;
   G.counted=true;
   stats.played++;if(won)stats.won++;
@@ -472,7 +494,11 @@ function finishGame(won){
     }
     lsSet(LS.daily,{date:t,seconds:G.seconds});
   }
+  G.newBest=newBest;
   lsSet(LS.stats,stats);renderStats();renderBests();renderDailyInfo();saveGame();
+}
+function showFinish(){
+  const won=G.status==="won",newBest=!!G.newBest;
   const shareTxt=won
     ?("🍿 Kernal Mines Sweeper "+(G.mode==="daily"?"Daily "+G.dailyDate:DIFFS[G.diff].label)+" cleared in "+fmtTime(G.seconds)+"!")
     :("💥 Kernal Mines Sweeper "+(G.mode==="daily"?"Daily "+G.dailyDate:DIFFS[G.diff].label)+" got me at "+fmtTime(G.seconds)+" — "+G.revealedCount+" kernels popped.");
@@ -483,8 +509,8 @@ function finishGame(won){
     '<button id="shareResult" class="gold">↗ Share result</button>'+
     '<button id="sheetNew">▶ New board</button><button id="sheetHome" class="ghost">⌂ Home</button>');
   $("shareResult").onclick=()=>shareText(shareTxt);
-  $("sheetNew").onclick=()=>{hideSheet();newGame(G.diff,"solo");};
-  $("sheetHome").onclick=()=>{hideSheet();goHome();};
+  $("sheetNew").onclick=()=>{G.finishSeen=true;saveGame();hideSheet();newGame(G.diff,"solo");};
+  $("sheetHome").onclick=()=>{G.finishSeen=true;saveGame();hideSheet();goHome();};
 }
 function showSheet(html){$("sheetBody").innerHTML=html;$("sheet").classList.remove("hidden");}
 function hideSheet(){$("sheet").classList.add("hidden");}
@@ -576,6 +602,7 @@ function init(){
   $("newBtn").onclick=()=>{if(G)newGame(G.diff,"solo");};
   $("faceBtn").onclick=()=>{if(G)newGame(G.diff,"solo");};
   $("modeBtn").onclick=()=>{flagMode=!flagMode;renderModeBtn();buzz(15);};
+  $("seeResults").onclick=()=>{if(!G)return;G.finishSeen=true;saveGame();$("revealBar").classList.add("hidden");showFinish();};
   document.addEventListener("visibilitychange",()=>{
     if(!document.hidden)checkForUpdate(false);
     else if(G)saveGame();
@@ -586,7 +613,7 @@ function init(){
   const activeId=lsGet(LS.active,"");
   if(activeId){
     const g=lsGet(LS.saved,null);
-    if(validSaved(g)&&g.id===activeId&&(g.status==="ready"||g.status==="playing"))startGame(g);
+    if(validSaved(g)&&g.id===activeId&&(g.status==="ready"||g.status==="playing"||((g.status==="won"||g.status==="lost")&&!g.finishSeen)))startGame(g);
     else lsSet(LS.active,"");
   }
   checkForUpdate(true);
@@ -595,7 +622,7 @@ function init(){
 document.addEventListener("DOMContentLoaded",init);
 </script>
 
-<!-- Support & Feedback v1.0.1 -->
+<!-- Support & Feedback v1.0.2 -->
 <style>
 .sf-overlay{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:99999;display:none;align-items:flex-end;justify-content:center;padding:12px;box-sizing:border-box}
 .sf-overlay.open{display:flex}
@@ -639,7 +666,7 @@ document.addEventListener("DOMContentLoaded",init);
 </div>
 <script>
 (function(){
- var APP='Kernal Mines Sweeper', VER='v1.0.1', cat='Bug';
+ var APP='Kernal Mines Sweeper', VER='v1.0.2', cat='Bug';
  var ov=document.getElementById('supportFeedbackOverlay');
  function build(){
   var msg=document.getElementById('sfMessage').value.trim();
