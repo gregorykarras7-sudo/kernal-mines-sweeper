@@ -14,6 +14,6 @@ Hosting: GitHub repo `gregorykarras7-sudo/kernal-mines-sweeper` + Cloudflare Pag
 - Board survives a refresh mid-game; installable PWA, works offline after first load, auto-updates
 - 🚪 Exit to Main Menu button under the board returns home; the board stays resumable
 
-Version: v1.0.9
+Version: v1.1.0
 
 Single-file app (`index.html`), no build step. A PopMash game.
