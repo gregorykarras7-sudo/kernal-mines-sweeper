@@ -12,5 +12,8 @@ Hosting: GitHub repo `gregorykarras7-sudo/kernal-mines-sweeper` + Cloudflare Pag
 - Flagging three ways: long-press, right-click, or Flag-mode toggle; chord by tapping an open number
 - Timer, burnt-kernel counter, best times per difficulty, played/won stats
 - Board survives a refresh mid-game; installable PWA, works offline after first load, auto-updates
+- 🚪 Exit to Main Menu button under the board returns home; the board stays resumable
+
+Version: v1.0.9
 
 Single-file app (`index.html`), no build step. A PopMash game.

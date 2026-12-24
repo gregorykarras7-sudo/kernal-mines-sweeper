@@ -96,7 +96,7 @@ footer{text-align:center;color:#6f7bb8;font-size:14px;font-weight:600;margin-top
 <header>
 <img class="logo" src="icon.svg" alt="Kernal Mines Sweeper logo">
 <h1>KERNAL MINES SWEEPER</h1>
-<span class="ver" id="verPill">v1.0.8</span>
+<span class="ver" id="verPill">v1.0.9</span>
 <p class="tag">🍿 Pop the safe kernels. Flag the burnt ones.</p>
 <p class="sub">Classic Minesweeper, PopMash style — free, no download, no sign-up.</p>
 </header>
@@ -160,16 +160,17 @@ footer{text-align:center;color:#6f7bb8;font-size:14px;font-weight:600;margin-top
 <div id="boardScroll"><div id="board" role="grid" aria-label="Kernal Mines Sweeper board"></div></div>
 <div id="revealBar" class="hidden"><p id="revealMsg"></p><button id="seeResults" class="gold">See results ▶</button></div>
 <p class="small" id="hintText">Tap to pop · long-press or right-click to flag 🍿 · tap an open number to chord.</p>
+<button id="exitMainMenu" class="ghost" type="button">🚪 Exit to Main Menu</button>
 </section>
 
-<footer>Kernal Mines Sweeper · a <a href="https://popmash.pages.dev/?src=kernalminessweeper">PopMash</a> game · free in your browser<br><span id="footVer">v1.0.8</span></footer>
+<footer>Kernal Mines Sweeper · a <a href="https://popmash.pages.dev/?src=kernalminessweeper">PopMash</a> game · free in your browser<br><span id="footVer">v1.0.9</span></footer>
 </div>
 <div id="sheet" class="sheet hidden"><div id="sheetBody"></div></div>
 <div id="toast" class="hidden"></div>
 
 <script>
 "use strict";
-const APP_VERSION="v1.0.8";
+const APP_VERSION="v1.0.9";
 const APP_URL="https://kernalminessweeper.pages.dev/";
 /*CORE_START*/
 const DIFFS={
@@ -600,6 +601,7 @@ function init(){
   $("installBtn").onclick=installApp;
   if(isStandalone())$("installBtn").classList.add("hidden");
   $("backHome").onclick=goHome;
+  $("exitMainMenu").onclick=goHome; // saves board first; home offers resume
   $("newBtn").onclick=()=>{if(G)newGame(G.diff,"solo");};
   $("faceBtn").onclick=()=>{if(G)newGame(G.diff,"solo");};
   $("modeBtn").onclick=()=>{flagMode=!flagMode;renderModeBtn();buzz(15);};
@@ -623,7 +625,7 @@ function init(){
 document.addEventListener("DOMContentLoaded",init);
 </script>
 
-<!-- Support & Feedback v1.0.8 -->
+<!-- Support & Feedback v1.0.9 -->
 <style>
 .sf-overlay{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:99999;display:none;align-items:flex-end;justify-content:center;padding:12px;box-sizing:border-box}
 .sf-overlay.open{display:flex}
@@ -667,7 +669,7 @@ document.addEventListener("DOMContentLoaded",init);
 </div>
 <script>
 (function(){
- var APP='Kernal Mines Sweeper', VER='v1.0.8', cat='Bug';
+ var APP='Kernal Mines Sweeper', VER='v1.0.9', cat='Bug';
  var ov=document.getElementById('supportFeedbackOverlay');
  function build(){
   var msg=document.getElementById('sfMessage').value.trim();

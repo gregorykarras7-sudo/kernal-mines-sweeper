@@ -1,4 +1,4 @@
-const CACHE="kernalminessweeper-v1.0.8";
+const CACHE="kernalminessweeper-v1.0.9";
 const ASSETS=["./","./index.html","./manifest.json","./icon.svg"];
 self.addEventListener("install",e=>{
   e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(u=>new Request(u,{cache:"reload"})))).then(()=>self.skipWaiting()));
