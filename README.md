@@ -1,0 +1,16 @@
+# Kernal Mines Sweeper 🍿
+
+Popcorn Minesweeper — pop every safe kernel, flag the burnt ones.
+
+Hosting: GitHub repo `gregorykarras7-sudo/kernal-mines-sweeper` + Cloudflare Pages project `kernalminessweeper` (branch `main`, no build command, output `/`).
+
+**Play:** https://kernalminessweeper.pages.dev/
+
+## Features
+- Beginner 9×9/10, Intermediate 16×16/40, Expert 30×16/99 — first pop always safe and opens an area
+- 📅 Daily board (same Intermediate board for everyone, streak + shareable result)
+- Flagging three ways: long-press, right-click, or Flag-mode toggle; chord by tapping an open number
+- Timer, burnt-kernel counter, best times per difficulty, played/won stats
+- Board survives a refresh mid-game; installable PWA, works offline after first load, auto-updates
+
+Single-file app (`index.html`), no build step. A PopMash game.

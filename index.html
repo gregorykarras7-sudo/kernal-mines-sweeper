@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kernal Mines Sweeper — Popcorn Minesweeper</title>
+<meta name="description" content="Free popcorn Minesweeper on your phone: pop every safe kernel, flag the burnt ones. Daily board, streaks, best times. No download, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kernal Mines Sweeper — Popcorn Minesweeper">
+<meta property="og:description" content="Pop every safe kernel, flag the burnt ones. Daily board, three difficulties, best times. Free in your browser.">
+<meta property="og:url" content="https://kernalminessweeper.pages.dev/">
+<meta property="og:image" content="https://kernalminessweeper.pages.dev/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kernal Mines Sweeper — popcorn bucket and burnt kernel logo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kernal Mines Sweeper — Popcorn Minesweeper">
+<meta name="twitter:description" content="Pop every safe kernel, flag the burnt ones. Daily board, three difficulties, best times.">
+<meta name="twitter:image" content="https://kernalminessweeper.pages.dev/og-card.png">
+<meta name="theme-color" content="#0a0c28">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>window.__installPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__installPrompt=e;});</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0a0c28;--cyan:#00dcff;--violet:#a06bff;--pink:#ff2d96;--gold:#ffd23c;--text:#f2f5ff;--muted:#aab6e8;--card:rgba(255,255,255,.07);--border:rgba(255,255,255,.16)}
+body{margin:0;font-family:'Rajdhani',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100dvh;background-image:radial-gradient(900px 500px at 50% -10%,rgba(160,107,255,.35),transparent 60%),radial-gradient(700px 400px at 90% 110%,rgba(255,45,150,.22),transparent 60%),radial-gradient(600px 400px at 5% 100%,rgba(0,220,255,.18),transparent 60%)}
+.wrap{max-width:560px;margin:0 auto;padding:16px 14px 40px}
+header{text-align:center;padding:10px 0 4px}
+.logo{width:104px;height:104px;border-radius:26px;box-shadow:0 0 0 3px rgba(0,220,255,.5),0 0 40px rgba(255,45,150,.5)}
+h1{font-family:'Orbitron',sans-serif;font-weight:900;font-size:clamp(32px,9vw,46px);letter-spacing:2px;margin:12px 0 4px;background:linear-gradient(92deg,var(--cyan),#fff 45%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ver{display:inline-block;background:var(--gold);color:#231a00;padding:2px 12px;border-radius:999px;font-weight:700;font-size:13px}
+.tag{color:var(--gold);font-weight:700;font-size:19px;margin:10px 0 4px}
+.sub{color:var(--muted);font-weight:600;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:16px;margin:12px 0}
+.card h2{font-family:'Orbitron',sans-serif;font-size:19px;letter-spacing:1px;margin:0 0 10px}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:14px 16px;font-weight:700;background:linear-gradient(92deg,#123a6e,#1d2a7a);color:#fff;width:100%;margin:6px 0;font-size:18px;border:1px solid rgba(0,220,255,.35)}
+button:active{transform:scale(.99)}
+button.gold{background:var(--gold);color:#231a00;border-color:var(--gold)}
+button.ghost{background:rgba(255,255,255,.09);color:var(--text);border-color:var(--border)}
+button.toggle-on{background:#15803d!important;color:#fff!important;border:2px solid #86efac!important;box-shadow:0 0 0 2px rgba(34,197,94,.35);font-weight:900}
+button.toggle-off{background:rgba(0,0,0,.3)!important;color:#9aa3c7!important;border:2px dashed rgba(150,150,180,.7)!important;font-weight:800}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.diff{display:grid;grid-template-columns:1fr;gap:8px}
+.diff button{margin:0;text-align:left}
+.diff small{display:block;color:var(--muted);font-weight:600;font-size:15px}
+.footer{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px}
+.footer button{width:auto;padding:9px 13px;font-size:15px;background:rgba(255,255,255,.09);color:var(--text)}
+.hidden{display:none!important}
+.small{font-size:15px;color:var(--muted);font-weight:600}
+#updateBanner{background:var(--gold);color:#231a00;font-weight:800;text-align:center;padding:12px;border-radius:14px;margin:10px 0;cursor:pointer}
+.hud{display:flex;gap:8px;align-items:stretch;margin:10px 0}
+.hud .box{flex:1;background:rgba(0,0,0,.35);border:1px solid var(--border);border-radius:14px;text-align:center;padding:6px 2px;font-family:'Orbitron',sans-serif}
+.hud .box small{display:block;font-family:'Rajdhani',sans-serif;color:var(--muted);font-weight:700;font-size:13px;letter-spacing:1px}
+.hud .box b{font-size:24px;color:var(--cyan)}
+#faceBtn{flex:0 0 64px;width:64px;margin:0;font-size:30px;padding:4px;background:rgba(255,255,255,.09)}
+#modeBtn{font-size:19px}
+#modeBtn.flagmode{background:var(--pink);border-color:#ffb3d9;box-shadow:0 0 18px rgba(255,45,150,.6)}
+#boardScroll{overflow:auto;max-height:72dvh;border-radius:14px;border:2px solid rgba(0,220,255,.4);background:rgba(0,0,0,.35);padding:6px;-webkit-overflow-scrolling:touch}
+#board{display:grid;gap:3px;width:max-content;margin:0 auto;user-select:none;-webkit-user-select:none;touch-action:pan-x pan-y}
+.cell{width:var(--cell,36px);height:var(--cell,36px);border-radius:7px;display:flex;align-items:center;justify-content:center;font-family:'Orbitron',sans-serif;font-weight:900;font-size:calc(var(--cell,36px)*.52);cursor:pointer;position:relative;padding:0;margin:0;border:1px solid rgba(255,255,255,.14);
+background:radial-gradient(circle at 50% 42%,rgba(255,210,60,.85) 0 18%,transparent 19%),linear-gradient(160deg,#2a2f7a,#171b4d)}
+.cell:active{filter:brightness(1.35)}
+.cell.open{background:#10133a;cursor:default;border-color:rgba(255,255,255,.07)}
+.cell.open.empty{background:#0c0f30}
+.cell.flagged{background:linear-gradient(160deg,#7a1d55,#3d1140);font-size:calc(var(--cell,36px)*.58)}
+.cell.mine{background:#2a0f1e;font-size:calc(var(--cell,36px)*.58)}
+.cell.exploded{background:#ff2d4d!important;box-shadow:0 0 18px rgba(255,45,77,.9)}
+.cell.wrongflag{background:#3a1030}
+.cell.wrongflag::after{content:'✕';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#ff5470;font-size:calc(var(--cell,36px)*.8)}
+.n1{color:var(--cyan)}.n2{color:#39d98a}.n3{color:var(--pink)}.n4{color:var(--violet)}
+.n5{color:var(--gold)}.n6{color:#ff9f2d}.n7{color:#fff}.n8{color:#ff5470}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;background:#1d2a7a;color:#fff;padding:12px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.5);z-index:50;max-width:92vw;text-align:center;font-weight:700}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:40;display:flex;align-items:flex-start;justify-content:center;padding:18px}
+.sheet>div{background:#141842;color:var(--text);border:1px solid var(--border);border-radius:18px;padding:18px;max-width:460px;width:100%;margin-top:10vh;text-align:center}
+.sheet h3{font-family:'Orbitron',sans-serif;margin-top:0}
+.statGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.statGrid div{background:rgba(255,255,255,.07);border-radius:12px;padding:10px;font-weight:600}
+.statGrid b{font-size:22px;color:var(--cyan)}
+footer{text-align:center;color:#6f7bb8;font-size:14px;font-weight:600;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div id="updateBanner" class="hidden">✨ New version ready — tap to refresh (your board stays put)</div>
+
+<section id="home">
+<header>
+<img class="logo" src="icon.svg" alt="Kernal Mines Sweeper logo">
+<h1>KERNAL MINES SWEEPER</h1>
+<span class="ver" id="verPill">v1.0.0</span>
+<p class="tag">🍿 Pop the safe kernels. Flag the burnt ones.</p>
+<p class="sub">Classic Minesweeper, PopMash style — free, no download, no sign-up.</p>
+</header>
+
+<div class="card hidden" id="resumeCard">
+<h2>💾 BOARD IN PROGRESS</h2>
+<p class="small" id="resumeInfo"></p>
+<button id="resumeBtn" class="gold">▶ Keep popping</button>
+<button id="discardBtn" class="ghost">🗑 Discard board</button>
+</div>
+
+<div class="card">
+<h2>▶ NEW GAME</h2>
+<div class="diff">
+<button data-diff="beginner">🟢 Beginner<small>9 × 9 · 10 burnt kernels · best <span data-best="beginner">—</span></small></button>
+<button data-diff="intermediate">🟡 Intermediate<small>16 × 16 · 40 burnt kernels · best <span data-best="intermediate">—</span></small></button>
+<button data-diff="expert">🔴 Expert<small>30 × 16 · 99 burnt kernels · best <span data-best="expert">—</span></small></button>
+</div>
+<button id="dailyBtn" class="gold">📅 Daily Board</button>
+<p class="small" id="dailyInfo"></p>
+</div>
+
+<div class="footer">
+<button data-panel="rules">📖 How to play</button>
+<button data-panel="stats">🏆 Stats</button>
+<button data-panel="settings">⚙️ Settings</button>
+<button id="shareBtn">↗ Share</button>
+<button id="installBtn">📲 Install</button>
+<button type="button" data-support-feedback>💬 Support &amp; Feedback</button>
+</div>
+
+<div class="card hidden" id="panel-rules">
+<h2>📖 HOW TO PLAY</h2>
+<p>Tap a kernel to pop it. A number tells you how many <b>burnt kernels</b> 💥 touch that square (diagonals count). Pop every safe kernel to win — pop a burnt one and 💥.</p>
+<p><b>Flag</b> 🍿 a square you think is burnt: long-press it, right-click it, or switch on <b>Flag mode</b> and tap.</p>
+<p><b>Chord:</b> tap an open number that already has that many flags around it to pop the rest of its neighbours at once.</p>
+<p>Your first pop is always safe and opens an area. Big boards pan — drag to scroll around them.</p>
+</div>
+<div class="card hidden" id="panel-stats"><h2>🏆 STATS</h2><div id="statsBody"></div>
+<button id="resetStats" class="ghost">Reset stats</button></div>
+<div class="card hidden" id="panel-settings">
+<h2>⚙️ SETTINGS</h2>
+<button id="setSound" class="ghost"></button>
+<button id="setVibrate" class="ghost"></button>
+<button type="button" class="ghost" data-support-feedback>💬 Support &amp; Feedback</button>
+</div>
+</section>
+
+<section id="game" class="hidden">
+<div class="row" style="align-items:center">
+<button id="backHome" class="ghost" style="flex:0 0 auto;width:auto">⌂ Home</button>
+<div style="text-align:center"><b id="gameTitle" style="font-family:'Orbitron',sans-serif">Kernal Mines Sweeper</b><div class="small" id="gameMeta"></div></div>
+<button id="newBtn" class="ghost" style="flex:0 0 auto;width:auto">↻ New</button>
+</div>
+<div class="hud">
+<div class="box"><small>🍿 BURNT LEFT</small><b id="mineCount">10</b></div>
+<button id="faceBtn" aria-label="Restart board">🍿</button>
+<div class="box"><small>⏱ TIME</small><b id="timer">0:00</b></div>
+</div>
+<button id="modeBtn" aria-pressed="false">👆 Pop mode — tap to switch to 🍿 Flag mode</button>
+<div id="boardScroll"><div id="board" role="grid" aria-label="Kernal Mines Sweeper board"></div></div>
+<p class="small" id="hintText">Tap to pop · long-press or right-click to flag 🍿 · tap an open number to chord.</p>
+</section>
+
+<footer>Kernal Mines Sweeper · a PopMash game · free in your browser<br><span id="footVer">v1.0.0</span></footer>
+</div>
+<div id="sheet" class="sheet hidden"><div id="sheetBody"></div></div>
+<div id="toast" class="hidden"></div>
+
+<script>
+"use strict";
+const APP_VERSION="v1.0.0";
+const APP_URL="https://kernalminessweeper.pages.dev/";
+/*CORE_START*/
+const DIFFS={
+  beginner:{label:"Beginner",w:9,h:9,mines:10},
+  intermediate:{label:"Intermediate",w:16,h:16,mines:40},
+  expert:{label:"Expert",w:30,h:16,mines:99}
+};
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function seedFromString(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function neighbors(w,h,i){
+  const r=Math.floor(i/w),c=i%w,out=[];
+  for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){
+    if(!dr&&!dc)continue;
+    const rr=r+dr,cc=c+dc;
+    if(rr>=0&&rr<h&&cc>=0&&cc<w)out.push(rr*w+cc);
+  }
+  return out;
+}
+function createGame(diffKey,opts){
+  opts=opts||{};
+  const d=DIFFS[diffKey]||DIFFS.beginner;
+  const n=d.w*d.h;
+  return{id:opts.id||("g"+Date.now()+Math.floor(Math.random()*9999)),
+    diff:DIFFS[diffKey]?diffKey:"beginner",mode:opts.mode||"solo",
+    dailyDate:opts.dailyDate||"",seed:(typeof opts.seed==="number"?opts.seed:null),
+    w:d.w,h:d.h,mines:d.mines,placed:false,
+    mine:new Array(n).fill(false),num:new Array(n).fill(0),
+    revealed:new Array(n).fill(false),flagged:new Array(n).fill(false),
+    status:"ready",exploded:-1,revealedCount:0,flagCount:0,
+    seconds:0,counted:false,startedAt:Date.now(),updatedAt:Date.now()};
+}
+function placeMines(g,firstIdx,rng){
+  rng=rng||Math.random;
+  const safe=new Set([firstIdx].concat(neighbors(g.w,g.h,firstIdx)));
+  const pool=[];
+  for(let i=0;i<g.w*g.h;i++)if(!safe.has(i))pool.push(i);
+  for(let i=pool.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));const t=pool[i];pool[i]=pool[j];pool[j]=t;}
+  g.mine.fill(false);
+  for(let k=0;k<g.mines;k++)g.mine[pool[k]]=true;
+  for(let i=0;i<g.w*g.h;i++)
+    g.num[i]=g.mine[i]?-1:neighbors(g.w,g.h,i).filter(j=>g.mine[j]).length;
+  g.placed=true;
+  return g;
+}
+function rngFor(g){
+  return (typeof g.seed==="number")?mulberry32(g.seed>>>0):Math.random;
+}
+function revealCell(g,i){
+  // Returns {changed:[idx...], hitMine:bool}. Flood-fills zero areas.
+  if(g.status==="won"||g.status==="lost")return{changed:[],hitMine:false};
+  if(g.flagged[i]||g.revealed[i])return{changed:[],hitMine:false};
+  if(!g.placed)placeMines(g,i,rngFor(g));
+  if(g.status==="ready")g.status="playing";
+  if(g.mine[i]){
+    g.status="lost";g.exploded=i;g.revealed[i]=true;g.revealedCount++;
+    return{changed:[i],hitMine:true};
+  }
+  const changed=[],stack=[i];
+  while(stack.length){
+    const cur=stack.pop();
+    if(g.revealed[cur]||g.flagged[cur]||g.mine[cur])continue;
+    g.revealed[cur]=true;g.revealedCount++;changed.push(cur);
+    if(g.num[cur]===0)for(const nb of neighbors(g.w,g.h,cur))
+      if(!g.revealed[nb])stack.push(nb);
+  }
+  checkWin(g);
+  return{changed:changed,hitMine:false};
+}
+function toggleFlag(g,i){
+  if(g.status==="won"||g.status==="lost"||g.revealed[i])return false;
+  g.flagged[i]=!g.flagged[i];
+  g.flagCount+=g.flagged[i]?1:-1;
+  return true;
+}
+function chord(g,i){
+  // Tap an open number whose flags match: reveal the rest of its neighbours.
+  if(g.status==="won"||g.status==="lost"||!g.revealed[i]||g.num[i]<=0)
+    return{changed:[],hitMine:false,chorded:false};
+  const nbs=neighbors(g.w,g.h,i);
+  const flags=nbs.filter(j=>g.flagged[j]).length;
+  if(flags!==g.num[i])return{changed:[],hitMine:false,chorded:false};
+  let changed=[],hitMine=false;
+  for(const j of nbs){
+    if(g.flagged[j]||g.revealed[j])continue;
+    const r=revealCell(g,j);
+    changed=changed.concat(r.changed);
+    if(r.hitMine){hitMine=true;break;}
+  }
+  return{changed:changed,hitMine:hitMine,chorded:true};
+}
+function checkWin(g){
+  if(g.status!=="lost"&&g.revealedCount===g.w*g.h-g.mines){
+    g.status="won";
+    for(let i=0;i<g.w*g.h;i++)
+      if(g.mine[i]&&!g.flagged[i]){g.flagged[i]=true;g.flagCount++;}
+    return true;
+  }
+  return false;
+}
+function dailySeed(dateStr){return seedFromString("kernalminessweeper-daily-"+dateStr);}
+/*CORE_END*/
+
+// ---------- State / storage ----------
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LS={saved:"kernalminessweeper_saved_v1",active:"kernalminessweeper_active",stats:"kernalminessweeper_stats_v1",prefs:"kernalminessweeper_prefs_v1",daily:"kernalminessweeper_daily_v1"};
+function lsGet(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+let prefs=Object.assign({sound:true,vibrate:true},lsGet(LS.prefs,{}));
+let stats=Object.assign({played:0,won:0,best:{},byDiff:{},dailyStreak:0,lastDaily:""},lsGet(LS.stats,{}));
+let G=null,flagMode=false,timerInt=null,suppressClickUntil=0;
+function fmtTime(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");}
+function todayStr(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function toast(msg,ms){ms=ms||2600;const t=$("toast");t.textContent=msg;t.classList.remove("hidden");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.add("hidden"),ms);}
+function beep(f,dur){if(!prefs.sound)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const ctx=beep._c||(beep._c=new C());if(ctx.state==="suspended")ctx.resume();const o=ctx.createOscillator(),g=ctx.createGain();o.type="triangle";o.frequency.value=f||660;g.gain.value=.07;o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+(dur||.1));}catch(e){}}
+function buzz(p){if(prefs.vibrate&&navigator.vibrate)try{navigator.vibrate(p);}catch(e){}}
+function validSaved(g){
+  return g&&DIFFS[g.diff]&&g.w===DIFFS[g.diff].w&&g.h===DIFFS[g.diff].h&&
+    Array.isArray(g.mine)&&g.mine.length===g.w*g.h&&
+    Array.isArray(g.revealed)&&g.revealed.length===g.w*g.h&&
+    Array.isArray(g.flagged)&&g.flagged.length===g.w*g.h&&
+    Array.isArray(g.num)&&g.num.length===g.w*g.h&&
+    Date.now()-(g.updatedAt||0)<7*24*3600*1000;
+}
+function saveGame(){
+  if(!G)return;G.updatedAt=Date.now();
+  lsSet(LS.saved,G);
+  lsSet(LS.active,(G.status==="won"||G.status==="lost")?"":G.id);
+}
+function renderResume(){
+  const g=lsGet(LS.saved,null);
+  const show=validSaved(g)&&(g.status==="ready"||g.status==="playing")&&(g.revealedCount>0||g.flagCount>0);
+  $("resumeCard").classList.toggle("hidden",!show);
+  if(show)$("resumeInfo").textContent=(g.mode==="daily"?"📅 Daily "+g.dailyDate:DIFFS[g.diff].label)+" · ⏱ "+fmtTime(g.seconds||0)+" · 🍿 "+(g.mines-g.flagCount)+" burnt left";
+}
+function renderBests(){
+  document.querySelectorAll("[data-best]").forEach(el=>{
+    const b=stats.best[el.dataset.best];
+    el.textContent=b?fmtTime(b):"—";
+  });
+}
+function renderDailyInfo(){
+  const d=lsGet(LS.daily,null),t=todayStr();
+  $("dailyInfo").textContent=(d&&d.date===t)
+    ?("✅ Today's daily popped in "+fmtTime(d.seconds)+" · 🔥 streak "+(stats.dailyStreak||0))
+    :("Same Intermediate board for everyone today"+(stats.dailyStreak?" · 🔥 streak "+stats.dailyStreak:""));
+}
+function renderStats(){
+  const rows=Object.keys(DIFFS).map(k=>{
+    const s=(stats.byDiff&&stats.byDiff[k])||{played:0,won:0};
+    const b=stats.best[k];
+    return "<p class='small'>"+DIFFS[k].label+": "+s.won+" won / "+s.played+" played"+(b?" · best "+fmtTime(b):"")+"</p>";
+  }).join("");
+  $("statsBody").innerHTML='<div class="statGrid"><div>Played<br><b>'+stats.played+'</b></div><div>Won<br><b>'+stats.won+'</b></div>'+
+    '<div>Win rate<br><b>'+(stats.played?Math.round(stats.won/stats.played*100)+"%":"—")+'</b></div>'+
+    '<div>Daily streak<br><b>🔥 '+(stats.dailyStreak||0)+'</b></div></div>'+rows;
+}
+function renderSettings(){
+  const paint=(id,on,label)=>{const b=$(id);if(!b)return;b.textContent=(on?"✓ ":"✕ ")+label+": "+(on?"ON":"OFF");b.classList.toggle("toggle-on",!!on);b.classList.toggle("toggle-off",!on);b.setAttribute("aria-pressed",on?"true":"false");};
+  paint("setSound",prefs.sound,"🔊 Sounds");
+  paint("setVibrate",prefs.vibrate,"📳 Vibration");
+}
+function shareText(text){
+  if(navigator.share){navigator.share({title:"Kernal Mines Sweeper",text:text,url:APP_URL}).catch(()=>{});}
+  else if(navigator.clipboard){navigator.clipboard.writeText(text+" "+APP_URL).then(()=>toast("Link copied — paste it anywhere to share."));}
+  else toast(APP_URL);
+}
+// ---------- Game flow ----------
+function cellPx(){
+  const vw=Math.min(window.innerWidth,560)-28-12;
+  if(G.diff==="beginner")return Math.max(30,Math.floor(vw/G.w)-3);
+  return 32; // intermediate/expert: tappable cells, board pans
+}
+function startGame(g){
+  G=g;flagMode=false;renderModeBtn();
+  $("home").classList.add("hidden");$("game").classList.remove("hidden");
+  $("gameTitle").textContent=g.mode==="daily"?"📅 DAILY BOARD":"KERNAL MINES SWEEPER";
+  $("gameMeta").textContent=DIFFS[g.diff].label+" · "+g.w+"×"+g.h+" · "+g.mines+" burnt"+(g.dailyDate?" · "+g.dailyDate:"");
+  $("hintText").textContent="Tap to pop · long-press or right-click to flag 🍿 · tap an open number to chord.";
+  buildBoard();renderHud();startTimer();saveGame();
+  window.scrollTo(0,0);
+}
+function newGame(diffKey,mode,dailyDate){
+  const g=createGame(diffKey,{mode:mode||"solo",dailyDate:dailyDate||"",
+    seed:mode==="daily"?dailySeed(dailyDate):null});
+  startGame(g);
+}
+function buildBoard(){
+  const b=$("board");
+  b.style.setProperty("--cell",cellPx()+"px");
+  b.style.gridTemplateColumns="repeat("+G.w+", var(--cell))";
+  b.innerHTML="";
+  for(let i=0;i<G.w*G.h;i++){
+    const c=document.createElement("button");
+    c.type="button";c.className="cell";c.dataset.i=i;
+    c.setAttribute("role","gridcell");
+    attachCell(c,i);
+    b.appendChild(c);
+  }
+  renderBoard();
+}
+function renderBoard(){
+  const cells=$("board").children;
+  for(let i=0;i<cells.length;i++){
+    const c=cells[i];
+    let cls="cell",txt="",label="Unpopped kernel";
+    if(G.status==="lost"&&G.mine[i]&&!G.flagged[i]){
+      cls+=" mine"+(i===G.exploded?" exploded":"");txt="💥";label="Burnt kernel";
+    }else if(G.flagged[i]){
+      cls+=" flagged"+(G.status==="lost"&&!G.mine[i]?" wrongflag":"");
+      txt="🍿";label="Flagged as burnt";
+    }else if(G.revealed[i]){
+      cls+=" open"+(G.num[i]===0?" empty":" n"+G.num[i]);
+      txt=G.num[i]>0?String(G.num[i]):"";
+      label=G.num[i]>0?("Open, "+G.num[i]+" burnt neighbours"):"Open, clear";
+    }
+    if(c.className!==cls)c.className=cls;
+    if(c.textContent!==txt)c.textContent=txt;
+    c.setAttribute("aria-label",label);
+  }
+  renderHud();
+}
+function renderHud(){
+  if(!G)return;
+  $("mineCount").textContent=G.mines-G.flagCount;
+  $("timer").textContent=fmtTime(G.seconds);
+  $("faceBtn").textContent=G.status==="won"?"😎":G.status==="lost"?"💥":flagMode?"🍿":"🙂";
+}
+function renderModeBtn(){
+  const b=$("modeBtn");
+  b.classList.toggle("flagmode",flagMode);
+  b.setAttribute("aria-pressed",flagMode?"true":"false");
+  b.textContent=flagMode?"🍿 Flag mode ON — tap squares to flag (tap here for Pop mode)"
+                        :"👆 Pop mode — tap to switch to 🍿 Flag mode";
+  renderHud();
+}
+function startTimer(){
+  clearInterval(timerInt);
+  timerInt=setInterval(()=>{
+    if(G&&G.status==="playing"&&!$("game").classList.contains("hidden")){
+      G.seconds++;$("timer").textContent=fmtTime(G.seconds);saveGame();
+    }
+  },1000);
+}
+function afterMove(hitMine){
+  renderBoard();saveGame();
+  if(G.status==="lost"){beep(120,.35);buzz([80,40,160]);finishGame(false);}
+  else if(G.status==="won"){beep(880,.15);setTimeout(()=>beep(1174,.2),130);buzz(60);finishGame(true);}
+  else if(hitMine){/* unreachable */}
+}
+function tapCell(i){
+  if(!G||G.status==="won"||G.status==="lost")return;
+  if(G.revealed[i]){ // chord
+    const r=chord(G,i);
+    if(r.chorded){if(!r.hitMine)beep(740);afterMove(r.hitMine);}
+    else if(G.num[i]>0)toast("Chord needs "+G.num[i]+" flags around that "+G.num[i]+" first 🍿");
+    return;
+  }
+  if(flagMode){flagCell(i);return;}
+  const r=revealCell(G,i);
+  if(r.changed.length&&!r.hitMine){beep(620+Math.min(r.changed.length,20)*14,.07);buzz(12);}
+  afterMove(r.hitMine);
+}
+function flagCell(i){
+  if(!G||G.status==="won"||G.status==="lost")return;
+  if(toggleFlag(G,i)){beep(G.flagged[i]?520:420,.06);buzz(20);renderBoard();saveGame();}
+}
+function attachCell(c,i){
+  let pressTimer=null,startX=0,startY=0,longPressed=false;
+  c.addEventListener("pointerdown",e=>{
+    if(e.pointerType==="mouse"&&e.button!==0)return;
+    longPressed=false;startX=e.clientX;startY=e.clientY;
+    clearTimeout(pressTimer);
+    pressTimer=setTimeout(()=>{
+      longPressed=true;suppressClickUntil=Date.now()+600;flagCell(i);
+    },450);
+  });
+  c.addEventListener("pointermove",e=>{
+    if(Math.abs(e.clientX-startX)>12||Math.abs(e.clientY-startY)>12)clearTimeout(pressTimer);
+  });
+  ["pointerup","pointercancel","pointerleave"].forEach(ev=>
+    c.addEventListener(ev,()=>clearTimeout(pressTimer)));
+  c.addEventListener("contextmenu",e=>{e.preventDefault();suppressClickUntil=Date.now()+400;flagCell(i);});
+  c.addEventListener("click",()=>{
+    if(longPressed||Date.now()<suppressClickUntil)return;
+    tapCell(i);
+  });
+}
+function finishGame(won){
+  if(!G||G.counted)return;
+  G.counted=true;
+  stats.played++;if(won)stats.won++;
+  stats.byDiff=stats.byDiff||{};
+  const s=stats.byDiff[G.diff]=stats.byDiff[G.diff]||{played:0,won:0};
+  s.played++;if(won)s.won++;
+  let newBest=false;
+  if(won&&(!stats.best[G.diff]||G.seconds<stats.best[G.diff])){
+    stats.best[G.diff]=G.seconds;newBest=true;
+  }
+  if(won&&G.mode==="daily"){
+    const t=todayStr(),y=todayStr(new Date(Date.now()-864e5));
+    if(stats.lastDaily!==t){
+      stats.dailyStreak=(stats.lastDaily===y)?(stats.dailyStreak||0)+1:1;
+      stats.lastDaily=t;
+    }
+    lsSet(LS.daily,{date:t,seconds:G.seconds});
+  }
+  lsSet(LS.stats,stats);renderStats();renderBests();renderDailyInfo();saveGame();
+  const shareTxt=won
+    ?("🍿 Kernal Mines Sweeper "+(G.mode==="daily"?"Daily "+G.dailyDate:DIFFS[G.diff].label)+" cleared in "+fmtTime(G.seconds)+"!")
+    :("💥 Kernal Mines Sweeper "+(G.mode==="daily"?"Daily "+G.dailyDate:DIFFS[G.diff].label)+" got me at "+fmtTime(G.seconds)+" — "+G.revealedCount+" kernels popped.");
+  showSheet("<h3>"+(won?"🎉 Bucket full — you win!":"💥 Burnt kernel!")+"</h3>"+
+    "<p>"+(won?("Every safe kernel popped in <b>"+fmtTime(G.seconds)+"</b>"+(newBest?" · 🏆 new best time!":"")+".")
+              :("That one was burnt. You popped <b>"+G.revealedCount+"</b> safe kernels in "+fmtTime(G.seconds)+"."))+"</p>"+
+    (won&&G.mode==="daily"?"<p>🔥 Daily streak: <b>"+stats.dailyStreak+"</b></p>":"")+
+    '<button id="shareResult" class="gold">↗ Share result</button>'+
+    '<button id="sheetNew">▶ New board</button><button id="sheetHome" class="ghost">⌂ Home</button>');
+  $("shareResult").onclick=()=>shareText(shareTxt);
+  $("sheetNew").onclick=()=>{hideSheet();newGame(G.diff,"solo");};
+  $("sheetHome").onclick=()=>{hideSheet();goHome();};
+}
+function showSheet(html){$("sheetBody").innerHTML=html;$("sheet").classList.remove("hidden");}
+function hideSheet(){$("sheet").classList.add("hidden");}
+function goHome(){
+  if(G)saveGame();
+  lsSet(LS.active,""); // explicit leave: next load lands home, board stays resumable
+  clearInterval(timerInt);
+  $("game").classList.add("hidden");$("home").classList.remove("hidden");
+  renderResume();renderBests();renderDailyInfo();window.scrollTo(0,0);
+}
+// ---------- Install / PWA / updates ----------
+function isStandalone(){return window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;}
+function installApp(){
+  if(window.__installPrompt){window.__installPrompt.prompt();
+    window.__installPrompt.userChoice.then(r=>{if(r.outcome==="accepted")$("installBtn").classList.add("hidden");window.__installPrompt=null;});return;}
+  const ua=navigator.userAgent;
+  if(/iPhone|iPad|iPod/.test(ua)){
+    showSheet('<div style="text-align:center"><img src="icon.svg" style="width:72px;border-radius:16px"><h3>Install Kernal Mines Sweeper</h3>'+
+    '<p>Tap <b>Share ⬆️</b>, then <b>Add to Home Screen</b>, then <b>Add</b>.</p>'+
+    '<button onclick="document.getElementById(\'sheet\').classList.add(\'hidden\')" class="gold">Got it</button></div>');
+  }else{
+    showSheet("<h3>Install Kernal Mines Sweeper</h3><p>Open your browser menu <b>⋮</b> and tap <b>Install app</b> / <b>Add to Home screen</b>.</p>"+
+    '<button id="copyAppLink">📋 Copy link</button><button onclick="document.getElementById(\'sheet\').classList.add(\'hidden\')" class="ghost">Close</button>');
+    $("copyAppLink").onclick=()=>{if(navigator.clipboard)navigator.clipboard.writeText(APP_URL).then(()=>toast("Link copied."));};
+  }
+}
+if("serviceWorker" in navigator){
+  navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(reg=>{
+    reg.update();
+    document.addEventListener("visibilitychange",()=>{if(!document.hidden)reg.update();});
+    setInterval(()=>reg.update(),15*60*1000);
+  }).catch(()=>{});
+  let reloading=false;
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{
+    const last=+sessionStorage.getItem("kernalminessweeper_sw_reload")||0;
+    if(reloading||Date.now()-last<30000)return;reloading=true;
+    sessionStorage.setItem("kernalminessweeper_sw_reload",Date.now());location.reload();
+  });
+}
+async function checkForUpdate(onLoad){
+  try{
+    const res=await fetch("index.html?update-check="+Date.now(),{cache:"no-store"});
+    const text=await res.text();
+    const m=text.match(/APP_VERSION\s*=\s*"(v[0-9.]+)"/);
+    if(m&&m[1]!==APP_VERSION){
+      const last=+sessionStorage.getItem("kernalminessweeper_auto_reload")||0;
+      if(onLoad&&Date.now()-last>60000){
+        sessionStorage.setItem("kernalminessweeper_auto_reload",Date.now());
+        if(window.caches){const keys=await caches.keys();await Promise.all(keys.map(k=>caches.delete(k)));}
+        location.replace(location.pathname+"?fresh="+Date.now());
+      }else{
+        const b=$("updateBanner");
+        b.textContent="✨ New version "+m[1]+" is ready — tap to refresh (your board stays put)";
+        b.classList.remove("hidden");
+        b.onclick=async()=>{if(window.caches){const keys=await caches.keys();await Promise.all(keys.map(k=>caches.delete(k)));}
+          location.replace(location.pathname+"?fresh="+Date.now());};
+      }
+    }
+  }catch(e){}
+}
+// ---------- Wiring ----------
+function init(){
+  $("verPill").textContent=APP_VERSION;$("footVer").textContent=APP_VERSION;
+  renderResume();renderBests();renderDailyInfo();renderStats();renderSettings();
+  document.querySelectorAll("[data-diff]").forEach(b=>
+    b.onclick=()=>newGame(b.dataset.diff,"solo"));
+  $("dailyBtn").onclick=()=>newGame("intermediate","daily",todayStr());
+  $("resumeBtn").onclick=()=>{const g=lsGet(LS.saved,null);if(validSaved(g))startGame(g);};
+  $("discardBtn").onclick=()=>{lsSet(LS.saved,null);lsSet(LS.active,"");renderResume();toast("Board discarded.");};
+  document.querySelectorAll("[data-panel]").forEach(b=>b.onclick=()=>{
+    ["rules","stats","settings"].forEach(p=>
+      $("panel-"+p).classList.toggle("hidden",p!==b.dataset.panel||!$("panel-"+p).classList.contains("hidden")));
+    renderStats();renderSettings();
+  });
+  $("resetStats").onclick=function(){
+    if(this.dataset.arm){
+      stats={played:0,won:0,best:{},byDiff:{},dailyStreak:0,lastDaily:""};
+      lsSet(LS.stats,stats);lsSet(LS.daily,null);
+      renderStats();renderBests();renderDailyInfo();
+      this.textContent="Reset stats";delete this.dataset.arm;
+    }else{this.dataset.arm="1";this.textContent="Tap again to confirm reset";}
+  };
+  $("setSound").onclick=()=>{prefs.sound=!prefs.sound;lsSet(LS.prefs,prefs);renderSettings();if(prefs.sound)beep(740);};
+  $("setVibrate").onclick=()=>{prefs.vibrate=!prefs.vibrate;lsSet(LS.prefs,prefs);renderSettings();buzz(40);};
+  $("shareBtn").onclick=()=>shareText("Play Kernal Mines Sweeper with me — popcorn Minesweeper! 🍿");
+  $("installBtn").onclick=installApp;
+  if(isStandalone())$("installBtn").classList.add("hidden");
+  $("backHome").onclick=goHome;
+  $("newBtn").onclick=()=>{if(G)newGame(G.diff,"solo");};
+  $("faceBtn").onclick=()=>{if(G)newGame(G.diff,"solo");};
+  $("modeBtn").onclick=()=>{flagMode=!flagMode;renderModeBtn();buzz(15);};
+  document.addEventListener("visibilitychange",()=>{
+    if(!document.hidden)checkForUpdate(false);
+    else if(G)saveGame();
+  });
+  window.addEventListener("pagehide",()=>{if(G)saveGame();});
+  window.addEventListener("resize",()=>{if(G&&!$("game").classList.contains("hidden"))$("board").style.setProperty("--cell",cellPx()+"px");});
+  // Refresh mid-game: straight back onto the board. Home clears the flag.
+  const activeId=lsGet(LS.active,"");
+  if(activeId){
+    const g=lsGet(LS.saved,null);
+    if(validSaved(g)&&g.id===activeId&&(g.status==="ready"||g.status==="playing"))startGame(g);
+    else lsSet(LS.active,"");
+  }
+  checkForUpdate(true);
+  setInterval(()=>checkForUpdate(false),15*60*1000);
+}
+document.addEventListener("DOMContentLoaded",init);
+</script>
+
+<!-- Support & Feedback v1.0.0 -->
+<style>
+.sf-overlay{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:99999;display:none;align-items:flex-end;justify-content:center;padding:12px;box-sizing:border-box}
+.sf-overlay.open{display:flex}
+.sf-sheet{background:#172033;color:#f4f6fb;width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:20px;padding:20px;box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.sf-sheet h3{margin:0 36px 6px 0;font-size:20px} .sf-sub{opacity:.78;font-size:13px;margin:0 0 14px;line-height:1.45}
+.sf-close{float:right;border:0;background:rgba(255,255,255,.12);color:inherit;width:34px;height:34px;border-radius:50%;font-size:17px;cursor:pointer}
+.sf-cats{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.sf-cat{border:1px solid rgba(255,255,255,.35);background:transparent;color:inherit;border-radius:999px;padding:9px 14px;font-weight:700;cursor:pointer}
+.sf-cat[aria-pressed="true"]{background:#f5c451;color:#2a1e00;border-color:#f5c451}
+.sf-sheet label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}
+.sf-sheet textarea,.sf-sheet input{width:100%;box-sizing:border-box;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:inherit;border-radius:12px;padding:12px;font:inherit;font-size:16px}
+.sf-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.sf-send{flex:1;min-width:150px;border:0;border-radius:12px;padding:14px;background:#f5c451;color:#2a1e00;font-weight:900;font-size:16px;cursor:pointer}
+.sf-copy{flex:1;min-width:130px;border:1px solid rgba(255,255,255,.35);border-radius:12px;padding:14px;background:transparent;color:inherit;font-weight:800;cursor:pointer}
+.sf-status{min-height:20px;font-size:13px;margin-top:10px;color:#ffd97a}
+</style>
+<div class="sf-overlay" id="supportFeedbackOverlay" role="dialog" aria-modal="true" aria-labelledby="sfTitle">
+ <div class="sf-sheet">
+  <button class="sf-close" id="sfClose" type="button" aria-label="Close">✕</button>
+  <h3 id="sfTitle">💬 Support &amp; Feedback</h3>
+  <p class="sf-sub">Tell us what happened or what you'd love next. Send opens your email app with everything filled in — nothing is sent until you tap Send there.</p>
+  <label>What kind is it?</label>
+  <div class="sf-cats" id="sfCats">
+   <button class="sf-cat" type="button" data-cat="Bug" aria-pressed="true">🐞 Bug</button>
+   <button class="sf-cat" type="button" data-cat="Idea" aria-pressed="false">💡 Idea</button>
+   <button class="sf-cat" type="button" data-cat="Help" aria-pressed="false">🆘 Help</button>
+   <button class="sf-cat" type="button" data-cat="Other" aria-pressed="false">💬 Other</button>
+  </div>
+  <label for="sfMessage">Your message</label>
+  <textarea id="sfMessage" rows="5" placeholder="What happened? What were you doing when it happened?"></textarea>
+  <label for="sfName">Name (optional)</label>
+  <input id="sfName" type="text" autocomplete="name" placeholder="Your name">
+  <label for="sfEmail">Email for a reply (optional)</label>
+  <input id="sfEmail" type="email" autocomplete="email" placeholder="you@example.com">
+  <div class="sf-actions">
+   <button class="sf-send" id="sfSend" type="button">✉️ Send feedback</button>
+   <button class="sf-copy" id="sfCopy" type="button">📋 Copy feedback</button>
+  </div>
+  <div class="sf-status" id="sfStatus" role="status" aria-live="polite"></div>
+ </div>
+</div>
+<script>
+(function(){
+ var APP='Kernal Mines Sweeper', VER='v1.0.0', cat='Bug';
+ var ov=document.getElementById('supportFeedbackOverlay');
+ function build(){
+  var msg=document.getElementById('sfMessage').value.trim();
+  var name=document.getElementById('sfName').value.trim();
+  var email=document.getElementById('sfEmail').value.trim();
+  var subject='['+APP+' '+VER+'] '+cat;
+  var lines=[msg,'','---','App: '+APP+' '+VER,'Category: '+cat];
+  if(name)lines.push('Name: '+name);
+  if(email)lines.push('Reply email: '+email);
+  lines.push('Device/browser: '+navigator.userAgent);
+  lines.push('Screen: '+screen.width+'x'+screen.height+' · Language: '+(navigator.language||''));
+  lines.push('Page: '+location.href.split('?')[0]);
+  return {subject:subject,body:lines.join('\n'),msg:msg};
+ }
+ function needMsg(){var b=build();if(!b.msg){document.getElementById('sfStatus').textContent='Write a quick message first 🙂';document.getElementById('sfMessage').focus();return null;}return b;}
+ function open(){ov.classList.add('open');setTimeout(function(){document.getElementById('sfMessage').focus();},60);}
+ function close(){ov.classList.remove('open');}
+ document.querySelectorAll('[data-support-feedback]').forEach(function(b){b.addEventListener('click',open);});
+ document.getElementById('sfClose').addEventListener('click',close);
+ ov.addEventListener('click',function(e){if(e.target===ov)close();});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+ document.querySelectorAll('#sfCats .sf-cat').forEach(function(b){b.addEventListener('click',function(){cat=b.dataset.cat;document.querySelectorAll('#sfCats .sf-cat').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});});});
+ document.getElementById('sfSend').addEventListener('click',function(){var b=needMsg();if(!b)return;
+  document.getElementById('sfStatus').textContent='Opening your email app…';
+  location.href='mailto:gregorykarras7@gmail.com?subject='+encodeURIComponent(b.subject)+'&body='+encodeURIComponent(b.body);});
+ document.getElementById('sfCopy').addEventListener('click',function(){var b=needMsg();if(!b)return;
+  var text=b.subject+'\n\n'+b.body, st=document.getElementById('sfStatus');
+  function done(){st.textContent='Copied ✓ Paste it into an email to gregorykarras7@gmail.com';}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback();});}else fallback();
+  function fallback(){var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){st.textContent='Copy failed — select and copy your message manually.';}ta.remove();}});
+})();
+</script>
+<!-- Source tagging: ?src=facebook|reddit|... first-touch + GoatCounter /src/ hit -->
+<script>
+(function(){
+  try{
+    var q=new URLSearchParams(location.search);
+    var raw=(q.get('src')||q.get('utm_source')||'').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,32);
+    if(!raw) return;
+    var key='kernalminessweeper_src_first_touch';
+    try{ if(!localStorage.getItem(key)) localStorage.setItem(key,JSON.stringify({src:raw,ts:Date.now()})); }catch(e){}
+    var path='/src/kernalminessweeper/'+raw, tries=0;
+    (function send(){
+      if(window.goatcounter&&typeof window.goatcounter.count==='function'){
+        window.goatcounter.count({path:path,title:'Source tag'});
+      }else if(tries++<100){ setTimeout(send,100); }
+    })();
+    try{ q.delete('src'); q.delete('utm_source');
+      var qs=q.toString();
+      history.replaceState(null,'',location.pathname+(qs?'?'+qs:'')+location.hash);
+    }catch(e){}
+  }catch(e){}
+})();
+</script>
+<script data-goatcounter="https://cribclash.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
