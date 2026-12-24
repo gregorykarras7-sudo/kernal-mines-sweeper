@@ -1,5 +1,5 @@
-const CACHE="kernalminessweeper-v1.0.0";
-const ASSETS=["./","./index.html","./manifest.json","./icon.svg"]; // text-only precache: PNG icons cache on first fetch if present
+const CACHE="kernalminessweeper-v1.0.1";
+const ASSETS=["./","./index.html","./manifest.json","./icon.svg"];
 self.addEventListener("install",e=>{
   e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(u=>new Request(u,{cache:"reload"})))).then(()=>self.skipWaiting()));
 });

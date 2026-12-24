@@ -1,1 +1,18 @@
-{"background_color":"#0a0c28","description":"Popcorn Minesweeper: pop every safe kernel, flag the burnt ones. Daily board, streaks, best times.","display":"standalone","icons":[{"purpose":"any","sizes":"192x192","src":"icon-192.png","type":"image/png"},{"purpose":"any","sizes":"512x512","src":"icon-512.png","type":"image/png"},{"purpose":"maskable","sizes":"512x512","src":"icon-512.png","type":"image/png"},{"purpose":"any","sizes":"any","src":"icon.svg","type":"image/svg+xml"}],"name":"Kernal Mines Sweeper","scope":".","short_name":"Kernal Mines Sweeper","start_url":"./index.html","theme_color":"#0a0c28"}
+{
+  "background_color": "#0a0c28",
+  "description": "Popcorn Minesweeper: pop every safe kernel, flag the burnt ones. Daily board, streaks, best times.",
+  "display": "standalone",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "name": "Kernal Mines Sweeper",
+  "scope": ".",
+  "short_name": "Kernal Mines Sweeper",
+  "start_url": "./index.html",
+  "theme_color": "#0a0c28"
+}

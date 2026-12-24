@@ -9,19 +9,19 @@
 <meta property="og:title" content="Kernal Mines Sweeper — Popcorn Minesweeper">
 <meta property="og:description" content="Pop every safe kernel, flag the burnt ones. Daily board, three difficulties, best times. Free in your browser.">
 <meta property="og:url" content="https://kernalminessweeper.pages.dev/">
-<meta property="og:image" content="https://kernalminessweeper.pages.dev/og-card.png">
+<meta property="og:image" content="https://kernalminessweeper.pages.dev/og-card.svg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Kernal Mines Sweeper — popcorn bucket and burnt kernel logo">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Kernal Mines Sweeper — Popcorn Minesweeper">
 <meta name="twitter:description" content="Pop every safe kernel, flag the burnt ones. Daily board, three difficulties, best times.">
-<meta name="twitter:image" content="https://kernalminessweeper.pages.dev/og-card.png">
+<meta name="twitter:image" content="https://kernalminessweeper.pages.dev/og-card.svg">
 <meta name="theme-color" content="#0a0c28">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
 <script>window.__installPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__installPrompt=e;});</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
@@ -92,7 +92,7 @@ footer{text-align:center;color:#6f7bb8;font-size:14px;font-weight:600;margin-top
 <header>
 <img class="logo" src="icon.svg" alt="Kernal Mines Sweeper logo">
 <h1>KERNAL MINES SWEEPER</h1>
-<span class="ver" id="verPill">v1.0.0</span>
+<span class="ver" id="verPill">v1.0.1</span>
 <p class="tag">🍿 Pop the safe kernels. Flag the burnt ones.</p>
 <p class="sub">Classic Minesweeper, PopMash style — free, no download, no sign-up.</p>
 </header>
@@ -157,14 +157,14 @@ footer{text-align:center;color:#6f7bb8;font-size:14px;font-weight:600;margin-top
 <p class="small" id="hintText">Tap to pop · long-press or right-click to flag 🍿 · tap an open number to chord.</p>
 </section>
 
-<footer>Kernal Mines Sweeper · a PopMash game · free in your browser<br><span id="footVer">v1.0.0</span></footer>
+<footer>Kernal Mines Sweeper · a PopMash game · free in your browser<br><span id="footVer">v1.0.1</span></footer>
 </div>
 <div id="sheet" class="sheet hidden"><div id="sheetBody"></div></div>
 <div id="toast" class="hidden"></div>
 
 <script>
 "use strict";
-const APP_VERSION="v1.0.0";
+const APP_VERSION="v1.0.1";
 const APP_URL="https://kernalminessweeper.pages.dev/";
 /*CORE_START*/
 const DIFFS={
@@ -595,7 +595,7 @@ function init(){
 document.addEventListener("DOMContentLoaded",init);
 </script>
 
-<!-- Support & Feedback v1.0.0 -->
+<!-- Support & Feedback v1.0.1 -->
 <style>
 .sf-overlay{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:99999;display:none;align-items:flex-end;justify-content:center;padding:12px;box-sizing:border-box}
 .sf-overlay.open{display:flex}
@@ -639,7 +639,7 @@ document.addEventListener("DOMContentLoaded",init);
 </div>
 <script>
 (function(){
- var APP='Kernal Mines Sweeper', VER='v1.0.0', cat='Bug';
+ var APP='Kernal Mines Sweeper', VER='v1.0.1', cat='Bug';
  var ov=document.getElementById('supportFeedbackOverlay');
  function build(){
   var msg=document.getElementById('sfMessage').value.trim();
