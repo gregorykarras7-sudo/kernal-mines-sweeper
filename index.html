@@ -96,7 +96,7 @@ footer{text-align:center;color:#6f7bb8;font-size:14px;font-weight:600;margin-top
 <header>
 <img class="logo" src="icon.svg" alt="Kernal Mines Sweeper logo">
 <h1>KERNAL MINES SWEEPER</h1>
-<span class="ver" id="verPill">v1.1.5</span>
+<span class="ver" id="verPill">v1.1.6</span>
 <p class="tag">🍿 Pop the safe kernels. Flag the burnt ones.</p>
 <p class="sub">Classic Minesweeper, PopMash style — free, no download, no sign-up.</p>
 </header>
@@ -163,14 +163,14 @@ footer{text-align:center;color:#6f7bb8;font-size:14px;font-weight:600;margin-top
 <button id="exitMainMenu" class="ghost" type="button">🚪 Exit to Main Menu</button>
 </section>
 
-<footer>Kernal Mines Sweeper · a <a href="https://popmash.pages.dev/?src=kernalminessweeper">PopMash</a> game · free in your browser<br><span id="footVer">v1.1.5</span></footer>
+<footer>Kernal Mines Sweeper · a <a href="https://popmash.pages.dev/?src=kernalminessweeper">PopMash</a> game · free in your browser<br><span id="footVer">v1.1.6</span></footer>
 </div>
 <div id="sheet" class="sheet hidden"><div id="sheetBody"></div></div>
 <div id="toast" class="hidden"></div>
 
 <script>
 "use strict";
-const APP_VERSION="v1.1.5";
+const APP_VERSION="v1.1.6";
 const APP_URL="https://kernalminessweeper.pages.dev/";
 /*CORE_START*/
 const DIFFS={
@@ -626,7 +626,7 @@ function init(){
 document.addEventListener("DOMContentLoaded",init);
 </script>
 
-<!-- Support & Feedback v1.1.5 -->
+<!-- Support & Feedback v1.1.6 -->
 <style>
 .sf-overlay{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:99999;display:none;align-items:flex-end;justify-content:center;padding:12px;box-sizing:border-box}
 .sf-overlay.open{display:flex}
@@ -670,7 +670,7 @@ document.addEventListener("DOMContentLoaded",init);
 </div>
 <script>
 (function(){
- var APP='Kernal Mines Sweeper', VER='v1.1.5', cat='Bug';
+ var APP='Kernal Mines Sweeper', VER='v1.1.6', cat='Bug';
  var ov=document.getElementById('supportFeedbackOverlay');
  function build(){
   var msg=document.getElementById('sfMessage').value.trim();
@@ -695,10 +695,10 @@ document.addEventListener("DOMContentLoaded",init);
  document.querySelectorAll('#sfCats .sf-cat').forEach(function(b){b.addEventListener('click',function(){cat=b.dataset.cat;document.querySelectorAll('#sfCats .sf-cat').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});});});
  document.getElementById('sfSend').addEventListener('click',function(){var b=needMsg();if(!b)return;
   document.getElementById('sfStatus').textContent='Opening your email app…';
-  location.href='mailto:gregorykarras7@gmail.com?subject='+encodeURIComponent(b.subject)+'&body='+encodeURIComponent(b.body);});
+  location.href='mailto:popmashgames@gmail.com?subject='+encodeURIComponent(b.subject)+'&body='+encodeURIComponent(b.body);});
  document.getElementById('sfCopy').addEventListener('click',function(){var b=needMsg();if(!b)return;
   var text=b.subject+'\n\n'+b.body, st=document.getElementById('sfStatus');
-  function done(){st.textContent='Copied ✓ Paste it into an email to gregorykarras7@gmail.com';}
+  function done(){st.textContent='Copied ✓ Paste it into an email to popmashgames@gmail.com';}
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback();});}else fallback();
   function fallback(){var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){st.textContent='Copy failed — select and copy your message manually.';}ta.remove();}});
 })();
