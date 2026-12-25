@@ -96,7 +96,7 @@ footer{text-align:center;color:#6f7bb8;font-size:14px;font-weight:600;margin-top
 <header>
 <img class="logo" src="icon.svg" alt="Kernal Mines Sweeper logo">
 <h1>KERNAL MINES SWEEPER</h1>
-<span class="ver" id="verPill">v1.2.3</span>
+<span class="ver" id="verPill">v1.2.4</span>
 <p class="tag">🍿 Pop the safe kernels. Flag the burnt ones.</p>
 <p class="sub">Classic Minesweeper, PopMash style — free, no download, no sign-up.</p>
 </header>
@@ -163,14 +163,14 @@ footer{text-align:center;color:#6f7bb8;font-size:14px;font-weight:600;margin-top
 <button id="exitMainMenu" class="ghost" type="button">🚪 Exit to Main Menu</button>
 </section>
 
-<footer>Kernal Mines Sweeper · a <a href="https://popmash.pages.dev/?src=kernalminessweeper">PopMash</a> game · free in your browser<br><span id="footVer">v1.2.3</span></footer>
+<footer>Kernal Mines Sweeper · a <a href="https://popmash.pages.dev/?src=kernalminessweeper">PopMash</a> game · free in your browser<br><span id="footVer">v1.2.4</span></footer>
 </div>
 <div id="sheet" class="sheet hidden"><div id="sheetBody"></div></div>
 <div id="toast" class="hidden"></div>
 
 <script>
 "use strict";
-const APP_VERSION="v1.2.3";
+const APP_VERSION="v1.2.4";
 const APP_URL="https://kernalminessweeper.pages.dev/";
 /*CORE_START*/
 const DIFFS={
@@ -868,7 +868,7 @@ window.PopMashLeaderboard={record:record,state:function(){return S},refresh:refr
 })();
 </script>
 
-<!-- PopMash Support & Suggest popup v1.2.3 -->
+<!-- PopMash Support & Suggest popup v1.2.4 -->
 <style>
 .pmf-overlay{position:fixed;inset:0;background:rgba(0,0,0,.66);z-index:999999;display:none;align-items:center;justify-content:center;padding:12px;box-sizing:border-box}
 .pmf-overlay.open{display:flex}
@@ -896,7 +896,7 @@ window.PopMashLeaderboard={record:record,state:function(){return S},refresh:refr
 </div>
 <script>
 (function(){
- var APP='Kernal Mines Sweeper', VER='v1.2.3', EMAIL='popmashgames@gmail.com';
+ var APP='Kernal Mines Sweeper', VER='v1.2.4', EMAIL='popmashgames@gmail.com';
  var ov=document.getElementById('pmfOverlay'), sheet=document.getElementById('pmfSheet');
  var mode='support', cat='Bug', lastPayload=null;
  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -1034,7 +1034,7 @@ window.PopMashLeaderboard={record:record,state:function(){return S},refresh:refr
 <!-- PM-WELCOME-SLIDES -->
 <script>
 (function(){
-var D={"id": "kernal-mines-sweeper", "name": "Mines Sweeper", "slides": [["👋 Welcome to Mines Sweeper", ["Find every safe square. Avoid the mines.", "Daily puzzle and three sizes to play."]], ["🎮 How to Play", ["Tap a square to reveal it.", "A number tells how many mines touch that square.", "Long-press or use flag mode to mark a mine."]], ["📖 Rules", ["Your first tap is always safe.", "Reveal every safe square to win.", "Tap a mine and the game ends."]], ["⭐ Good to Know", ["Start in a corner and work out from the numbers.", "Tap 👋 Welcome & Rules at the bottom to see this again."]]]},KEY='pm_welcome_'+D.id+'_v1',i=0,ov=null;
+var D={"id": "kernal-mines-sweeper", "name": "Mines Sweeper", "slides": [["👋 Welcome to Mines Sweeper", ["Find every safe square. Avoid the mines.", "Daily puzzle and three sizes to play."]], ["🎮 How to Play", ["Tap a square to reveal it.", "A number tells how many mines touch that square.", "Long-press or use flag mode to mark a mine."]], ["📖 Rules", ["Your first tap is always safe.", "Reveal every safe square to win.", "Tap a mine and the game ends."]], ["⭐ Good to Know", ["Start in a corner and work out from the numbers.", "Tap 👋 Welcome & Rules at the bottom to see this again."]]]};window.PMWelcomeSlides=D.slides;var KEY='pm_welcome_'+D.id+'_v1',i=0,ov=null;
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function seen(){try{return localStorage.getItem(KEY)==='1'}catch(e){return false}}
 function mark(){try{localStorage.setItem(KEY,'1')}catch(e){}}
@@ -1248,7 +1248,7 @@ else addButton();
 <script>
 (function(){
 if(window.PMNarrate)return;
-var speaking=false,activeBtn=null,queue=[],utterances=[],currentUtterance=null,watchers=[],keepAlive=null,session=0;
+var speaking=false,activeBtn=null,queue=[],utterances=[],currentUtterance=null,watchers=[],keepAlive=null,quietChecks=0;session=0;
 function clean(t){
  t=(t||'')
   .replace(/Q\s*♠\uFE0F?/g,'Queen of spades').replace(/A\s*♠\uFE0F?/g,'Ace of spades')
@@ -1296,7 +1296,7 @@ function pickVoice(){
    else{if(lang==='en-gb')s+=30;else if(lang==='en-ca')s+=16;else if(lang==='en-us')s+=10;}
    if(s>bs){bs=s;best=v;}
   });
-  return best;
+  return bs<0?null:best;
  }catch(e){return null}
 }
 function setBtn(on){
@@ -1332,11 +1332,17 @@ function panelText(el){
  c.querySelectorAll('h1,h2,h3,h4,p,li,div,tr').forEach(function(n){n.appendChild(document.createTextNode('\n'));});
  return clean(c.textContent||c.innerText||'');
 }
+function welcomeText(){try{var sl=window.PMWelcomeSlides||[];var out=[];sl.forEach(function(s){if(/how to play|rules|good to know/i.test(s[0]||''))out.push(s[0]+'. '+((s[1]||[]).join(' ')));});return clean(out.join('\n'));}catch(e){return '';}}
+/* The narrator learns the How to Play + Rules slides up front: tapping
+   Narrate on the welcome speaks How to Play, Rules and Good to Know in
+   full (not just the slide on screen). Help panels speak their own text;
+   a 'More details' panel gets the basics first, then the details. */
+function narrationText(el){var wt=welcomeText();var isWelcome=!!(el.querySelector&&el.querySelector('.pmw-title'));if(isWelcome&&wt)return wt;var pt=panelText(el);if(wt&&(!pt||/^More details\b/i.test(pt)))return wt+(pt?' More details. '+pt.replace(/^More details\.?\s*/i,''):'');return pt||wt;}
 function start(btn,el){
  if(speaking){stop();return;}
  if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){
   flash(btn,'🔇 Narrate unavailable');return;}
- var text=panelText(el);if(!text){flash(btn,'🔇 Nothing to read');return;}
+ var text=narrationText(el);if(!text){flash(btn,'🔇 Nothing to read');return;}
  var parts=chunks(text);if(!parts.length){flash(btn,'🔇 Nothing to read');return;}
  session++;var sess=session;
  var voice=pickVoice();
@@ -1346,13 +1352,13 @@ function start(btn,el){
   var u=new SpeechSynthesisUtterance(p);
   if(voice){u.voice=voice;u.lang=voice.lang;}
   u.rate=0.98;u.pitch=1;u.volume=1;
-  u.onend=function(){if(speaking&&sess===session)speakNext(sess);};
+  u.onend=function(){if(speaking&&sess===session&&currentUtterance===u){currentUtterance=null;speakNext(sess);}};
   u.onerror=function(ev){
    var err=(ev&&ev.error)||'';
    /* canceled/interrupted = our own stop() or the engine settling;
       ignoring it stops a dead utterance eating the rest of the queue. */
    if(/cancel|interrupt/i.test(err))return;
-   if(speaking&&sess===session)speakNext(sess);
+   if(speaking&&sess===session&&currentUtterance===u){currentUtterance=null;speakNext(sess);}
   };
   return u;
  });
@@ -1360,12 +1366,8 @@ function start(btn,el){
  speaking=true;activeBtn=btn;setBtn(true);
  // Stop if the panel/sheet/welcome is closed or hidden, or the slide changes.
  try{
-  var title0=el.querySelector&&el.querySelector('.pmw-title');
-  var titleText=title0?title0.textContent:'';
   var mo=new MutationObserver(function(){
    if(!document.contains(el)){stop();return;}
-   var t=el.querySelector&&el.querySelector('.pmw-title');
-   if(titleText&&t&&t.textContent!==titleText){stop();return;}
    var n=el;
    while(n&&n!==document.body){
     if(n.classList&&n.classList.contains('hidden')){stop();return;}
@@ -1382,7 +1384,11 @@ function start(btn,el){
  clearKeepAlive();
  keepAlive=setInterval(function(){
   if(!speaking||sess!==session){clearKeepAlive();return;}
-  try{speechSynthesis.resume();}catch(e){}
+  try{speechSynthesis.resume();
+   if(currentUtterance&&!speechSynthesis.speaking&&!speechSynthesis.pending){
+    if(++quietChecks>=2){quietChecks=0;currentUtterance=null;speakNext(sess);}
+   }else quietChecks=0;
+  }catch(e){}
  },4000);
  speakNext(sess);
 }
@@ -1424,7 +1430,7 @@ function scan(){
   var wrap=document.createElement('div');wrap.className='pm-narrate-wrap';
   var btn=document.createElement('button');btn.type='button';btn.className='pm-narrate-btn';
   btn.textContent='🔊 Narrate';btn.setAttribute('aria-pressed','false');
-  btn.setAttribute('aria-label','Narrate — hear this slide read aloud. Tap again to stop.');
+  btn.setAttribute('aria-label','Narrate — hear How to Play and Rules read aloud. Tap again to stop.');
   btn.addEventListener('click',narrateClick(btn,card));
   wrap.appendChild(btn);
   var body=card.querySelector('.pmw-body');
