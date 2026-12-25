@@ -1,5 +1,7 @@
 # Kernal Mines Sweeper 🍿
 
+
+**v1.1.9:** 💬 Support & Feedback + 💡 Suggest a Game popups fixed — real buttons (not mail links), direct tap handling, centred form that always shows; Send auto-emails popmashgames@gmail.com with thank-you.
 **v1.1.7:** 💬 Support & Feedback + 💡 Suggest a Game popups with fill-out fields; Send automatically emails popmashgames@gmail.com and shows a thank-you message (email/copy fallback if auto-send fails).
 
 Popcorn Minesweeper — pop every safe kernel, flag the burnt ones.
@@ -17,6 +19,6 @@ Hosting: GitHub repo `gregorykarras7-sudo/kernal-mines-sweeper` + Cloudflare Pag
 - 🏆 Community Leaderboard: opt in with a username only (no email, no account); wins/points by difficulty
 - 🚪 Exit to Main Menu button under the board returns home; the board stays resumable
 
-Version: v1.1.8
+Version: v1.1.9
 
 Single-file app (`index.html`), no build step. A PopMash game.

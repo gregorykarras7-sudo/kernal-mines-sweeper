@@ -96,7 +96,7 @@ footer{text-align:center;color:#6f7bb8;font-size:14px;font-weight:600;margin-top
 <header>
 <img class="logo" src="icon.svg" alt="Kernal Mines Sweeper logo">
 <h1>KERNAL MINES SWEEPER</h1>
-<span class="ver" id="verPill">v1.1.8</span>
+<span class="ver" id="verPill">v1.1.9</span>
 <p class="tag">🍿 Pop the safe kernels. Flag the burnt ones.</p>
 <p class="sub">Classic Minesweeper, PopMash style — free, no download, no sign-up.</p>
 </header>
@@ -163,14 +163,14 @@ footer{text-align:center;color:#6f7bb8;font-size:14px;font-weight:600;margin-top
 <button id="exitMainMenu" class="ghost" type="button">🚪 Exit to Main Menu</button>
 </section>
 
-<footer>Kernal Mines Sweeper · a <a href="https://popmash.pages.dev/?src=kernalminessweeper">PopMash</a> game · free in your browser<br><span id="footVer">v1.1.8</span></footer>
+<footer>Kernal Mines Sweeper · a <a href="https://popmash.pages.dev/?src=kernalminessweeper">PopMash</a> game · free in your browser<br><span id="footVer">v1.1.9</span></footer>
 </div>
 <div id="sheet" class="sheet hidden"><div id="sheetBody"></div></div>
 <div id="toast" class="hidden"></div>
 
 <script>
 "use strict";
-const APP_VERSION="v1.1.8";
+const APP_VERSION="v1.1.9";
 const APP_URL="https://kernalminessweeper.pages.dev/";
 /*CORE_START*/
 const DIFFS={
@@ -868,9 +868,9 @@ window.PopMashLeaderboard={record:record,state:function(){return S},refresh:refr
 })();
 </script>
 
-<!-- PopMash Support & Suggest popup v1.1.8 -->
+<!-- PopMash Support & Suggest popup v1.1.9 -->
 <style>
-.pmf-overlay{position:fixed;inset:0;background:rgba(0,0,0,.66);z-index:999999;display:none;align-items:flex-end;justify-content:center;padding:12px;box-sizing:border-box}
+.pmf-overlay{position:fixed;inset:0;background:rgba(0,0,0,.66);z-index:999999;display:none;align-items:center;justify-content:center;padding:12px;box-sizing:border-box}
 .pmf-overlay.open{display:flex}
 .pmf-sheet{background:#172033;color:#f4f6fb;width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:20px;padding:20px;box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.5)}
 .pmf-sheet h3{margin:0 36px 8px 0;font-size:21px}
@@ -896,7 +896,7 @@ window.PopMashLeaderboard={record:record,state:function(){return S},refresh:refr
 </div>
 <script>
 (function(){
- var APP='Kernal Mines Sweeper', VER='v1.1.8', EMAIL='popmashgames@gmail.com';
+ var APP='Kernal Mines Sweeper', VER='v1.1.9', EMAIL='popmashgames@gmail.com';
  var ov=document.getElementById('pmfOverlay'), sheet=document.getElementById('pmfSheet');
  var mode='support', cat='Bug', lastPayload=null;
  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -930,8 +930,8 @@ window.PopMashLeaderboard={record:record,state:function(){return S},refresh:refr
   document.getElementById('pmfMail').addEventListener('click',function(){if(lastPayload)location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent(lastPayload._subject)+'&body='+encodeURIComponent(lastPayload.message);});
   document.getElementById('pmfCopy').addEventListener('click',copyFallback);
  }
- function open(m){mode=m;render();ov.classList.add('open');setTimeout(function(){var f=document.getElementById(mode==='suggest'?'pmfGame':'pmfMessage');if(f)f.focus();},60);}
- function close(){ov.classList.remove('open');}
+ function open(m){mode=m;render();ov.classList.add('open');ov.style.display='flex';sheet.scrollTop=0;if(!(window.matchMedia&&matchMedia('(pointer:coarse)').matches))setTimeout(function(){var f=document.getElementById(mode==='suggest'?'pmfGame':'pmfMessage');if(f)f.focus();},60);}
+ function close(){ov.classList.remove('open');ov.style.display='none';}
  function thanks(){
   sheet.innerHTML='<div class="pmf-thanks"><div class="pmf-big">🎉</div><h3>Thank you!</h3><p>'
    +(mode==='suggest'?'Your game suggestion was sent.':'Your message was sent.')
@@ -994,13 +994,22 @@ window.PopMashLeaderboard={record:record,state:function(){return S},refresh:refr
  }
  ov.addEventListener('click',function(e){if(e.target===ov)close();});
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.classList.contains('open'))close();});
+ function pmfMode(t){var hint=((t.getAttribute&&((t.getAttribute('aria-label')||'')+' '+(t.getAttribute('href')||'')))||'')+' '+(t.textContent||'');
+  return (t.hasAttribute&&t.hasAttribute('data-pmf-suggest'))||/suggest/i.test(hint)?'suggest':'support';}
+ function pmfTap(e){e.preventDefault();e.stopPropagation();open(pmfMode(e.currentTarget));}
+ function bindButtons(scope){
+  (scope||document).querySelectorAll('[data-pmf-suggest],[data-support-feedback],#mSupport,a[href^="mailto:popmashgames@gmail.com"]').forEach(function(el){
+   if(el.dataset.pmfBound)return;el.dataset.pmfBound='1';
+   if(el.id==='mSupport')el.onclick=null;
+   el.addEventListener('click',pmfTap);
+  });
+ }
  document.addEventListener('click',function(e){
   var t=e.target.closest?e.target.closest('[data-pmf-suggest],[data-support-feedback],#mSupport,a[href^="mailto:popmashgames@gmail.com"]'):null;
   if(!t)return;
   e.preventDefault();e.stopPropagation();
-  var hint=((t.getAttribute&&((t.getAttribute('aria-label')||'')+' '+(t.getAttribute('href')||'')))||'')+' '+(t.textContent||'');
-  open(t.hasAttribute('data-pmf-suggest')||/suggest/i.test(hint)?'suggest':'support');
- },true);
+  open(pmfMode(t));
+ });
  function addSuggestButtons(root){
   (root||document).querySelectorAll('[data-support-feedback],#mSupport,a[href^="mailto:popmashgames@gmail.com"]').forEach(function(el){
    if(el.dataset.pmfSuggestAdded)return;
@@ -1009,15 +1018,14 @@ window.PopMashLeaderboard={record:record,state:function(){return S},refresh:refr
    var parent=el.parentElement;
    if(parent&&parent.querySelector('[data-pmf-suggest]')){el.dataset.pmfSuggestAdded='1';return;}
    el.dataset.pmfSuggestAdded='1';
-   var b=document.createElement(el.tagName==='A'?'a':'button');
-   if(el.tagName==='A'){b.href='#';}else{b.type='button';}
+   var b=document.createElement('button');b.type='button';
    b.className=el.className;b.setAttribute('data-pmf-suggest','1');b.textContent='💡 Suggest a Game';
    if(el.getAttribute('style'))b.setAttribute('style',el.getAttribute('style'));
    el.insertAdjacentElement('afterend',b);
   });
  }
- addSuggestButtons(document);
- if(window.MutationObserver){new MutationObserver(function(){addSuggestButtons(document);}).observe(document.body,{childList:true,subtree:true});}
+ addSuggestButtons(document);bindButtons(document);
+ if(window.MutationObserver){new MutationObserver(function(){addSuggestButtons(document);bindButtons(document);}).observe(document.body,{childList:true,subtree:true});}
  window.PopMashFeedback={open:open};
 })();
 </script>
