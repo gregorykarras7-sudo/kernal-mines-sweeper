@@ -96,7 +96,7 @@ footer{text-align:center;color:#6f7bb8;font-size:14px;font-weight:600;margin-top
 <header>
 <img class="logo" src="icon.svg" alt="Kernal Mines Sweeper logo">
 <h1>KERNAL MINES SWEEPER</h1>
-<span class="ver" id="verPill">v1.2.2</span>
+<span class="ver" id="verPill">v1.2.3</span>
 <p class="tag">🍿 Pop the safe kernels. Flag the burnt ones.</p>
 <p class="sub">Classic Minesweeper, PopMash style — free, no download, no sign-up.</p>
 </header>
@@ -163,14 +163,14 @@ footer{text-align:center;color:#6f7bb8;font-size:14px;font-weight:600;margin-top
 <button id="exitMainMenu" class="ghost" type="button">🚪 Exit to Main Menu</button>
 </section>
 
-<footer>Kernal Mines Sweeper · a <a href="https://popmash.pages.dev/?src=kernalminessweeper">PopMash</a> game · free in your browser<br><span id="footVer">v1.2.2</span></footer>
+<footer>Kernal Mines Sweeper · a <a href="https://popmash.pages.dev/?src=kernalminessweeper">PopMash</a> game · free in your browser<br><span id="footVer">v1.2.3</span></footer>
 </div>
 <div id="sheet" class="sheet hidden"><div id="sheetBody"></div></div>
 <div id="toast" class="hidden"></div>
 
 <script>
 "use strict";
-const APP_VERSION="v1.2.2";
+const APP_VERSION="v1.2.3";
 const APP_URL="https://kernalminessweeper.pages.dev/";
 /*CORE_START*/
 const DIFFS={
@@ -868,7 +868,7 @@ window.PopMashLeaderboard={record:record,state:function(){return S},refresh:refr
 })();
 </script>
 
-<!-- PopMash Support & Suggest popup v1.2.2 -->
+<!-- PopMash Support & Suggest popup v1.2.3 -->
 <style>
 .pmf-overlay{position:fixed;inset:0;background:rgba(0,0,0,.66);z-index:999999;display:none;align-items:center;justify-content:center;padding:12px;box-sizing:border-box}
 .pmf-overlay.open{display:flex}
@@ -896,7 +896,7 @@ window.PopMashLeaderboard={record:record,state:function(){return S},refresh:refr
 </div>
 <script>
 (function(){
- var APP='Kernal Mines Sweeper', VER='v1.2.2', EMAIL='popmashgames@gmail.com';
+ var APP='Kernal Mines Sweeper', VER='v1.2.3', EMAIL='popmashgames@gmail.com';
  var ov=document.getElementById('pmfOverlay'), sheet=document.getElementById('pmfSheet');
  var mode='support', cat='Bug', lastPayload=null;
  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -1174,10 +1174,16 @@ function apply(){
   a.muted=!on;if(on&&a.volume>VOL)a.volume=VOL;
  });}catch(e){}
  if(btn){
-  btn.textContent=on?'🔊 Sound: ON':'🔇 Sound: OFF';
-  btn.setAttribute('aria-pressed',on?'true':'false');
-  btn.setAttribute('aria-label','Sound '+(on?'on':'off')+' — tap to turn music and sound effects '+(on?'off':'on')+'. Narrate still speaks when tapped.');
-  btn.title='Master sound (music + effects): '+(on?'ON':'OFF')+' — tap to turn '+(on?'off':'on')+'. Narrate still speaks when tapped.';
+  /* Guard every DOM write: unconditional textContent writes retrigger
+     MutationObservers forever and can freeze the page blank. */
+  var text=on?'🔊 Sound: ON':'🔇 Sound: OFF';
+  if(btn.textContent!==text)btn.textContent=text;
+  var pressed=on?'true':'false';
+  if(btn.getAttribute('aria-pressed')!==pressed)btn.setAttribute('aria-pressed',pressed);
+  var aria='Sound '+(on?'on':'off')+' — tap to turn music and sound effects '+(on?'off':'on')+'. Narrate still speaks when tapped.';
+  if(btn.getAttribute('aria-label')!==aria)btn.setAttribute('aria-label',aria);
+  var title='Master sound (music + effects): '+(on?'ON':'OFF')+' — tap to turn '+(on?'off':'on')+'. Narrate still speaks when tapped.';
+  if(btn.title!==title)btn.title=title;
  }
 }
 /* Route every WebAudio connection to ctx.destination through one
