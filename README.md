@@ -17,6 +17,6 @@ Hosting: GitHub repo `gregorykarras7-sudo/kernal-mines-sweeper` + Cloudflare Pag
 - 🏆 Community Leaderboard: opt in with a username only (no email, no account); wins/points by difficulty
 - 🚪 Exit to Main Menu button under the board returns home; the board stays resumable
 
-Version: v1.1.7
+Version: v1.1.8
 
 Single-file app (`index.html`), no build step. A PopMash game.
