@@ -1,6 +1,7 @@
 # Kernal Mines Sweeper 🍿
 
 
+**v1.2.2:** 🔊 Narrate fixed on phones (Android Chrome was cancelling the speech before it started) + 🔊 Sound: ON/OFF master switch on the main window — music and effects at a comfortable volume, remembered; Narrate still speaks when tapped.
 **v1.2.0:** ❤️ Donate button at the bottom — popmashgames@gmail.com, with a thank-you message: it helps keep these games free and supports local families in the developer's area.
 **v1.1.9:** 💬 Support & Feedback + 💡 Suggest a Game popups fixed — real buttons (not mail links), direct tap handling, centred form that always shows; Send auto-emails popmashgames@gmail.com with thank-you.
 **v1.1.7:** 💬 Support & Feedback + 💡 Suggest a Game popups with fill-out fields; Send automatically emails popmashgames@gmail.com and shows a thank-you message (email/copy fallback if auto-send fails).
@@ -20,7 +21,7 @@ Hosting: GitHub repo `gregorykarras7-sudo/kernal-mines-sweeper` + Cloudflare Pag
 - 🏆 Community Leaderboard: opt in with a username only (no email, no account); wins/points by difficulty
 - 🚪 Exit to Main Menu button under the board returns home; the board stays resumable
 
-Version: v1.1.9
+Version: v1.2.2
 
 Single-file app (`index.html`), no build step. A PopMash game.
 
